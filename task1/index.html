@@ -1,0 +1,20 @@
+<!doctype html>
+<meta charset="utf-8">
+<body style="font-family: monospace; padding: 20px;">
+  <div id="out">Загрузка...</div>
+</body>
+
+<script>
+
+  async function load() {
+    const res = await fetch('/data');
+    const items = await res.json();
+    document.getElementById('out').innerHTML = items
+      .map(x => `<p><b>${x.elapsed} сек.</b> | ${x.data}</p>`)
+      .join('');
+  }
+  
+  load();
+  setInterval(load, 10000);
+  
+</script>
